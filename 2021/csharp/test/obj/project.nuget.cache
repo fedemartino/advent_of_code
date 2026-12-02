@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "fb/vWOROcEeh0zOiL1JCHeTAEmYLEXTPRfrhmrrrciF82Gr/6o2a0cpTYqNBpnwrHNivL4IlqdEJuO3AQZahWg==",
-  "success": true,
-  "projectFilePath": "C:\\repos\\advent_of_code\\2021\\csharp\\test\\AdventOfCode.test.csproj",
+  "dgSpecHash": "b2bBkKBaMK0=",
+  "success": false,
+  "projectFilePath": "D:\\advent_of_code\\2021\\csharp\\test\\AdventOfCode.test.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\fedem\\.nuget\\packages\\coverlet.collector\\1.3.0\\coverlet.collector.1.3.0.nupkg.sha512",
     "C:\\Users\\fedem\\.nuget\\packages\\microsoft.codecoverage\\16.7.1\\microsoft.codecoverage.16.7.1.nupkg.sha512",
@@ -94,7 +94,22 @@
     "C:\\Users\\fedem\\.nuget\\packages\\xunit.core\\2.4.1\\xunit.core.2.4.1.nupkg.sha512",
     "C:\\Users\\fedem\\.nuget\\packages\\xunit.extensibility.core\\2.4.1\\xunit.extensibility.core.2.4.1.nupkg.sha512",
     "C:\\Users\\fedem\\.nuget\\packages\\xunit.extensibility.execution\\2.4.1\\xunit.extensibility.execution.2.4.1.nupkg.sha512",
-    "C:\\Users\\fedem\\.nuget\\packages\\xunit.runner.visualstudio\\2.4.3\\xunit.runner.visualstudio.2.4.3.nupkg.sha512"
+    "C:\\Users\\fedem\\.nuget\\packages\\xunit.runner.visualstudio\\2.4.3\\xunit.runner.visualstudio.2.4.3.nupkg.sha512",
+    "C:\\Users\\fedem\\.nuget\\packages\\microsoft.netcore.app.ref\\5.0.0\\microsoft.netcore.app.ref.5.0.0.nupkg.sha512",
+    "C:\\Users\\fedem\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\5.0.0\\microsoft.windowsdesktop.app.ref.5.0.0.nupkg.sha512",
+    "C:\\Users\\fedem\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\5.0.0\\microsoft.aspnetcore.app.ref.5.0.0.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1201",
+      "level": "Error",
+      "message": "Project AdventOfCode is not compatible with net5.0 (.NETCoreApp,Version=v5.0). Project AdventOfCode supports: net6.0 (.NETCoreApp,Version=v6.0)",
+      "projectPath": "D:\\advent_of_code\\2021\\csharp\\test\\AdventOfCode.test.csproj",
+      "filePath": "D:\\advent_of_code\\2021\\csharp\\test\\AdventOfCode.test.csproj",
+      "libraryId": "AdventOfCode",
+      "targetGraphs": [
+        "net5.0"
+      ]
+    }
+  ]
 }
