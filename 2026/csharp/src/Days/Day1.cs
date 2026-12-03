@@ -5,48 +5,43 @@ using System.Xml.Serialization;
 
 namespace AdventOfCode
 {
+    class Crate
+    {
+        public int Id { get; set; }
+        public int Count { get; set; }
+    }
     public class Day1 : BasicPuzzle
     {
         protected override string InternalSolve1(string[] input)
         {
-            var val = input.Select(int.Parse)
-                    .GroupBy(x => x)
-                    .OrderBy(g => false ? g.Count() : -g.Count())
-                    .Take(3)
-                    .Aggregate(1, (mul, g) => mul * g.Key);
-            var list1 = input.Select(int.Parse)
-                    .GroupBy(x => x);
-            var list2 = list1.OrderBy(g => false ? g.Count() : -g.Count());
-            var list3 = list2.Take(3);
-            Dictionary<int, int> idList = new Dictionary<int, int>();
-            Dictionary<int, int> inverseIdList = new Dictionary<int, int>();
+            List<Crate> crateList = GetCrateList(input, true);
+            return (crateList[0].Id * crateList[1].Id * crateList[2].Id).ToString();
+        }
+        protected override string InternalSolve2(string[] input)
+        {
+            List<Crate> crateList = GetCrateList(input, false);
+            return (crateList[0].Id * crateList[1].Id * crateList[2].Id).ToString();;
+        }
+        internal List<Crate> GetCrateList(string[] input, bool descending)
+        {
+            Dictionary<int, Crate> idList = new Dictionary<int, Crate>();
+            
             foreach (var line in input)
             {
                 int id = Int32.Parse(line);
                 if (idList.ContainsKey(id))
                 {
-                    idList[id]++;
+                    idList[id].Count++;
                 }
                 else
                 {
-                    idList[id] = 1;
+                    idList[id] = new Crate { Id = id, Count = 1 };
                 }
             }
-            foreach (var key in idList.Keys)
-            {
-                inverseIdList[idList[key]] = key;
-            }
-            List<int> valuesList = idList.Values.ToList<int>();
-            valuesList.Sort();
-            var val1 = inverseIdList[valuesList[valuesList.Count - 1]];
-            var val2 = inverseIdList[valuesList[valuesList.Count - 2]];
-            var val3 = inverseIdList[valuesList[valuesList.Count - 3]];
-            int mult = val1 * val2 * val3;
-            return mult.ToString();
-        }
-        protected override string InternalSolve2(string[] input)
-        {
-            return "";
+                
+            List<Crate> crateList = idList.Values.ToList();
+            crateList.Sort((a, b) => descending ? b.Count.CompareTo(a.Count) : a.Count.CompareTo(b.Count));
+            return crateList;
         }
     }
 }
