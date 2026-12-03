@@ -32,7 +32,11 @@ namespace AdventOfCode
                 if (Path.Exists(pathToCurrentInput))
                 {
                     string[] puzzleInput = InputReader.ReadInput(pathToCurrentInput); 
-                    
+                    if (puzzleInput.Length == 0 || puzzleInput[0] == "")
+                    {
+                        Console.WriteLine(string.Format("Input for day {0} is empty.", i));
+                        continue;
+                    }
                     string[] result = puzzle.Solve(puzzleInput);
                     Console.WriteLine(string.Format("Day {0} result:", i));
                     Console.WriteLine(string.Format("Part 1: {0}", result[0]));
@@ -41,6 +45,7 @@ namespace AdventOfCode
                 }
                 else
                 {
+                    File.Create(pathToCurrentInput).Dispose();
                     Console.WriteLine(string.Format("Input for day {0} not created yet.", i));
                 }
             }
